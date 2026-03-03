@@ -1,0 +1,9 @@
+hyperliquid-python-sdk==0.9.2
+aiohttp==3.9.3
+python-dotenv==1.0.1
+loguru==0.7.2
+pydantic==2.6.1
+pandas==2.2.0
+numpy==1.26.4
+ccxt==4.2.79
+rich==13.7.0
