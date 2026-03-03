@@ -2,7 +2,8 @@
 ファンディングレート裁定戦略
 
 戦略の概要:
-- Hyperliquidのファンディングレートは8時間ごとに支払われる
+- Hyperliquidのファンディングレートは1時間ごとに支払われる (他取引所の8時間とは異なる)
+- APIが返す funding フィールドは「時間あたり」のレート
 - ファンディングレートが高い(正): ロング保有者がショート保有者に支払う
   → ショートポジションを持つことでファンディングを受け取れる
 - ファンディングレートが低い(負): ショート保有者がロング保有者に支払う
@@ -75,7 +76,7 @@ class FundingRateArbitrageStrategy:
                         funding_rate=rate,
                         funding_rate_annual=fr["funding_rate_annual"],
                         mark_price=fr["mark_price"],
-                        reason=f"高ファンディングレート {rate*100:.4f}%/8h (年率{fr['funding_rate_annual']*100:.1f}%)",
+                        reason=f"高ファンディングレート {rate*100:.4f}%/h (年率{fr['funding_rate_annual']*100:.1f}%)",
                     )
                 )
             # ファンディングレートが負: ロングが有利
@@ -87,7 +88,7 @@ class FundingRateArbitrageStrategy:
                         funding_rate=rate,
                         funding_rate_annual=fr["funding_rate_annual"],
                         mark_price=fr["mark_price"],
-                        reason=f"低ファンディングレート {rate*100:.4f}%/8h (年率{fr['funding_rate_annual']*100:.1f}%)",
+                        reason=f"低ファンディングレート {rate*100:.4f}%/h (年率{fr['funding_rate_annual']*100:.1f}%)",
                     )
                 )
 

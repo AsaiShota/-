@@ -56,8 +56,8 @@ class HyperliquidClient:
             results.append(
                 {
                     "coin": asset_info["name"],
-                    "funding_rate": funding_rate,  # 8時間あたりの割合
-                    "funding_rate_annual": funding_rate * 3 * 365,  # 年率換算
+                    "funding_rate": funding_rate,  # 1時間あたりの割合
+                    "funding_rate_annual": funding_rate * 24 * 365,  # 年率換算 (1時間×24×365)
                     "open_interest": open_interest,
                     "mark_price": mark_price,
                 }
